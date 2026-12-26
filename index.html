@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>레시피 노트</title><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17181a;--sub:#62666c;--line:#dfe1e4;--soft:#f3f4f5;--hot:#d93317;--band:#d93317;--on:#fff;--blue:#3a5f8f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font-size:22px;font-weight:800;letter-spacing:-.02em}h2{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:4px;cursor:pointer;font-weight:600}
+button.go{background:var(--hot);border-color:var(--hot);color:var(--on)}button.txt{border:0;padding:0 8px;background:none;color:var(--sub);font-weight:500}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}textarea{resize:vertical;line-height:1.5}
+label{display:block;font-weight:600;font-size:15px}label>input,label>select,label>textarea{margin-top:6px;font-weight:400;font-size:16px}
+.w{max-width:1160px;margin:auto;padding-inline:16px}.sub{color:var(--sub);font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.face{width:22px;height:22px;flex:none;vertical-align:-5px}.r5,.r4{color:var(--hot)}.r3{color:var(--sub)}.r2,.r1{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header .w{display:flex;align-items:center;gap:8px;min-height:60px}header h1{flex:1}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:200px;text-align:center;padding:15px 4px;color:var(--sub);text-decoration:none;font-weight:600;border-top:3px solid transparent;margin-top:-1px}nav a[aria-current]{color:var(--ink);border-color:var(--hot);font-weight:800}
+main{padding-bottom:110px}
+#msg{background:var(--soft);padding:12px 16px;text-align:center;font-size:15px}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.chips button{flex:none;padding:0 14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 12px}
+.tile{display:block;color:inherit;text-decoration:none}.cov{display:block;aspect-ratio:4/5;background:var(--soft);overflow:hidden;position:relative;border-radius:4px}.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.cov .nm{position:absolute;inset:0;padding:14px;color:#fff;font-weight:800;font-size:23px;line-height:1.2;display:flex;align-items:flex-end}
+.cov .n{position:absolute;right:8px;top:8px;background:#000a;color:#fff;font-size:13px;padding:1px 7px;border-radius:3px}
+.tile b{display:block;margin-top:8px;font-size:17px;line-height:1.3}.empty{padding:56px 16px;text-align:center;background:var(--soft);border-radius:4px}.empty p{margin:8px auto 18px;max-width:420px;color:var(--sub)}
+
+.band{background:var(--band);color:#fff;padding:28px 0 32px}.band h2{font-size:30px}.band .row{margin-top:16px}.band select{width:auto;padding-inline:8px;flex:1 1 140px;max-width:220px;background:#fff;color:#17181a;border:0;}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;margin-top:22px}.big .cov{max-height:420px;width:100%}.big h3{font-size:clamp(25px,5vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.03em}.big p{margin:10px 0}.big button{background:#fff;color:#17181a;border:0}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 12px;margin-top:16px}
+.ask{padding:32px 0 0}.ask>*+*{margin-top:12px}.pick{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}.pick h3{font-size:19px}.pick p{margin:4px 0}
+@media(max-width:480px){.big{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.mon{font-size:19px;font-weight:800;margin:26px 0 4px}.meal{display:grid;grid-template-columns:74px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.meal .cov{width:48px;aspect-ratio:1}.meal .cov .nm{font-size:0}.meal a{color:inherit;font-weight:700;text-decoration:none}.meal .d{font-weight:600;font-size:15px}
+#v-detail .meal{grid-template-columns:86px minmax(0,1fr) auto}
+
+.det{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}@media(max-width:820px){.det{grid-template-columns:minmax(0,1fr);gap:28px}}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--soft);scrollbar-width:none;border-radius:4px}.car>div{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;max-height:74vh;display:flex}.car img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin:8px 0}.thumbs{display:flex;gap:6px;overflow-x:auto;padding:3px}.thumbs button{flex:none;width:52px;height:62px;min-height:0;padding:0;overflow:hidden;position:relative;border:0}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs [aria-current]{outline:3px solid var(--hot)}.thumbs i{position:absolute;right:3px;bottom:3px;background:var(--hot);color:var(--on);font:700 13px/18px sans-serif;min-width:18px;border-radius:3px}
+.note{display:flex;gap:8px;align-items:flex-start;padding:10px 0 10px 0;border-bottom:1px solid var(--line)}.note p{flex:1;white-space:pre-wrap}.note button,.meal button{min-height:44px}
+.det h2{margin:4px 0 6px;font-size:32px}.det h3{font-size:18px;font-weight:800}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:26px}.memo{white-space:pre-wrap;margin-top:6px}.stat{display:flex;gap:26px;margin:16px 0}.stat b{display:block;font-size:25px;line-height:1.2}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:92dvh;border-radius:6px;overflow:auto}dialog::backdrop{background:#000a}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%;border-radius:10px 10px 0 0}}
+dialog form{padding:20px 18px;display:grid;gap:16px}.end{display:flex;gap:8px;justify-content:flex-end}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.pics figure{margin:0}.pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}.pics div{display:grid;grid-template-columns:repeat(3,1fr)}.pics div button{padding:0;border:0;font-size:14px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0 0 6px}.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rate label{font-size:13px;font-weight:500;text-align:center;border:1px solid var(--line);border-radius:4px;padding:10px 2px;cursor:pointer;line-height:1.3}.rate .face{display:block;width:32px;height:32px;margin:0 auto 5px}.rate input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.rate label:has(:checked){outline:3px solid var(--hot);font-weight:800}.rate label:has(:focus-visible){outline:3px solid var(--ink)}
+.crow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.crow span{flex:1}
+#dZoom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;background:#000;border-radius:0}#dZoom img{display:block;width:max(100%,900px)}#dZoom button{position:fixed;right:12px;top:12px;z-index:1}
+.err{color:var(--hot);font-size:15px}.err:empty{display:none}
+
+header{position:sticky;top:0;z-index:4;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}header button{padding:0 12px;font-size:15px}
+#sync[data-s=need]{color:var(--hot);border-color:var(--hot)}#sync[data-s=ok]{border-color:transparent;color:var(--sub);font-weight:500}
+.bar{background:var(--soft);border-left:0;padding:14px 16px;margin:0 0 14px;border-radius:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar p{flex:1 1 200px;font-size:15px}
+#fab{position:fixed;z-index:4;right:max(16px,calc(50vw - 564px));bottom:calc(74px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 20px;box-shadow:0 3px 12px #0003}
+#toast{position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:#17181a;color:#fff;padding:11px 18px;border-radius:4px;font-size:15px;max-width:90vw}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--ink);border-radius:4px;overflow:hidden}.seg label{font-size:15px;text-align:center;padding:10px 6px;cursor:pointer;min-height:44px}.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.seg label:has(:checked){background:var(--ink);color:#fff}.seg label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:-3px}
+.box{border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;gap:10px}.sug{display:flex;gap:6px;flex-wrap:wrap}.sug button,.ichip button{padding:0 12px;font-weight:500;font-size:15px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.irow .amt{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(0,1.1fr);gap:6px}.irow .amt button{padding:0;font-size:20px}.irow .amt input{text-align:center;padding:8px 4px}.irow .amt select{padding:8px}
+.srow{border:1px solid var(--line);border-radius:4px;padding:10px;display:grid;gap:8px}.srow img{width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.steps{list-style:none;margin:0;padding:0}.steps li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px}.steps .no{font-weight:800;font-size:24px;line-height:1.2;color:var(--hot)}.steps .tx{white-space:pre-wrap;font-size:17px}.steps img{width:100%;max-height:420px;object-fit:contain;background:var(--soft);border-radius:4px;margin-top:8px;cursor:zoom-in}.steps .note{font-size:15px;padding:4px 0;border:0;border-top:1px solid var(--line);margin-top:6px}
+.ing{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.ing b{font-weight:700;text-align:right}.srv{display:flex;align-items:center;gap:4px}.srv button{padding:0;width:44px;font-size:20px}.srv b{min-width:58px;text-align:center}
+.ichip{margin:16px 0}#ing{padding-bottom:20px}.ichip h3{font-size:15px;color:var(--sub);margin-bottom:6px}.ichip div{display:flex;flex-wrap:wrap;gap:6px}.ichip button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.res{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.res b{font-size:18px}.res p{font-size:15px}
+.ph{border:1px solid var(--line);border-radius:4px;padding:12px;max-height:240px;overflow:auto;white-space:pre-wrap;font-size:14px;background:var(--soft)}
+dialog h3{font-size:17px;font-weight:800}img:not([src]){visibility:hidden}.cov img:not([src]){visibility:visible;opacity:0}
+nav a{padding-inline:2px;font-size:15px}.fil{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:10px 16px;font-weight:600;cursor:pointer}.fil input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.fil:has(:focus-visible){outline:3px solid var(--hot)}
+</style></head><body>
+<header><div class="w"><h1>레시피 노트</h1><button id="sync" type="button"></button><button data-act="set" type="button">설정</button></div></header>
+<main>
+<div class="w" id="bars"></div>
+<section id="v-list" class="w"><div class="chips" id="cats"></div>
+<div class="find"><input id="q" type="search" placeholder="이름, 재료, 코멘트 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="new">최근 등록순</option><option value="old">오래 안 먹은 순</option><option value="good">반응 좋은 순</option><option value="name">이름순</option></select></div><div id="list"></div></section>
+<section id="v-today" hidden><div class="band"><div class="w"><h2>오늘 뭐 해줄까</h2>
+<div class="row"><select id="gap" aria-label="안 먹은 기간"><option value="7">7일 넘게 안 먹음</option><option value="14" selected>14일 넘게 안 먹음</option><option value="30">30일 넘게 안 먹음</option><option value="60">60일 넘게 안 먹음</option></select><select id="tcat" aria-label="요리 종류"></select></div><div id="pan"></div><div id="top"></div></div></div>
+<div class="w"><div id="more"></div><div class="ask" id="askBox"><h2>AI에게 추천받기</h2>
+<div class="seg" role="radiogroup" aria-label="물어보는 방법"><label><input type="radio" name="how" value="copy" id="howCopy" checked>복사해서 물어보기</label><label><input type="radio" name="how" value="api" id="howApi">Claude API로 물어보기</label></div>
+<p class="sub" id="howTx"></p><label for="wish">오늘 조건 (선택)</label><textarea id="wish" rows="2" placeholder="예: 30분 안에, 아이들 안 맵게"></textarea>
+<button class="go" id="bAsk"></button><div id="ans" aria-live="polite"></div></div></div></section>
+<section id="v-ing" class="w" hidden><div class="seg" role="radiogroup" aria-label="재료 화면"><label><input type="radio" name="im" value="find" id="imFind" checked>재료로 찾기</label><label><input type="radio" name="im" value="man" id="imMan">재료 관리</label></div>
+<div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="iq" type="search" placeholder="재료 이름 검색" aria-label="재료 이름 검색"><button class="go" data-act="ingNew" style="flex:none">재료 추가</button></div><div id="ing"></div></section>
+<section id="v-log" class="w" hidden><h2>먹은 기록</h2><div id="log"></div></section>
+<section id="v-detail" class="w" hidden></section>
+</main>
+<button class="go" id="fab" data-act="new">레시피 추가</button>
+<nav aria-label="메뉴"><a href="#list">레시피</a><a href="#today">오늘 메뉴</a><a href="#ing">재료</a><a href="#log">먹은 기록</a></nav>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dRecipe" aria-labelledby="tRecipe"><form id="fRecipe"><h2 id="tRecipe"></h2>
+<label>요리 이름<input id="iName" required maxlength="60" autocomplete="off"></label>
+<label>요리 종류<select id="iCat"></select></label>
+<fieldset><legend>등록 방식</legend><div class="seg"><label><input type="radio" name="mode" value="card" id="mCard">카드뉴스 이미지</label><label><input type="radio" name="mode" value="step" id="mStep">단계별로 입력</label></div></fieldset>
+<div id="pCard"><label class="fil">이미지 고르기 (여러 장 가능)<input id="iPic" type="file" accept="image/*" multiple></label><p class="sub" style="margin:6px 0">한 장씩 넘겨보는 카드로 저장되고, 코멘트는 저장한 뒤 장마다 적습니다.</p><div class="pics" id="pics"></div></div>
+<div id="pStep"><div class="row" style="margin-bottom:10px"><label class="fil">대표 사진 (선택)<input id="iMain" type="file" accept="image/*"></label><span id="mainPic" class="row"></span></div><div id="steps" style="display:grid;gap:10px"></div><button type="button" id="addStep" style="width:100%;margin-top:10px">단계 추가</button></div>
+<p class="sub" id="picMsg" role="status" hidden></p>
+<fieldset><legend>재료</legend><label style="font-weight:500">몇 인분 레시피인가요<select id="iServ"></select></label><p class="sub" id="servMsg" style="margin-top:6px">인분을 고르면 재료 양을 적을 수 있습니다.</p>
+<div id="irows"></div><div class="box" style="margin-top:10px"><input id="iIng" autocomplete="off" placeholder="재료 찾기, 없으면 새로 등록" aria-label="넣을 재료 찾기"><div class="sug" id="sug"></div></div></fieldset>
+<label>메모 (선택)<textarea id="iMemo" rows="3"></textarea></label>
+<p class="err" role="alert"></p><div class="end"><button type="button" data-x>취소</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dIng" aria-labelledby="tIng"><form id="fIng"><h2 id="tIng"></h2><label>재료 이름<input id="gName" required maxlength="30" autocomplete="off"></label><label>분류<select id="gCat"></select></label><label>기본 단위<select id="gUnit"></select></label><p class="err" role="alert"></p><div class="end"><button type="button" class="txt" id="gDel">삭제</button><button type="button" data-x>취소</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dNote" aria-labelledby="tNote"><form id="fNote"><h2 id="tNote"></h2><label>해보니 어땠는지<textarea id="iNote" rows="4" required placeholder="예: 10분보다 8분만 해도 충분함"></textarea></label><p class="err" role="alert"></p><div class="end"><button type="button" class="txt" id="noteDel">삭제</button><button type="button" data-x>취소</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dMeal" aria-labelledby="tMeal"><form id="fMeal"><h2 id="tMeal"></h2><label>해준 날짜<input id="iDate" type="date" required></label><fieldset><legend>반응 (나중에 적어도 됩니다)</legend><div class="rate" id="rate"></div></fieldset><label>반응 메모 (선택)<textarea id="iReact" rows="3" placeholder="예: 두 그릇 먹음, 조금 짜다고 함"></textarea></label><p class="err" role="alert"></p><div class="end"><button type="button" class="txt" id="mealDel">삭제</button><button type="button" data-x>취소</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dCats" aria-labelledby="tCats"><form id="fCats"><h2 id="tCats">요리 종류 관리</h2><div id="catRows"></div><div class="row" style="flex-wrap:nowrap"><input id="iNewCat" maxlength="12" placeholder="새 종류 이름" aria-label="새 종류 이름"><button class="go" style="flex:none">추가</button></div><p class="err" role="alert"></p><div class="end"><button type="button" data-x>닫기</button></div></form></dialog>
+<dialog id="dSet" aria-labelledby="tSet"><form id="fSet"><h2 id="tSet">설정</h2><h3>구글 드라이브 저장</h3><div id="setDrive"></div><h3>Claude API</h3><label style="font-weight:500">Worker 주소<input id="sWorker" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://nagatn-hub-api.○○○.workers.dev"></label><p class="sub">일기장에 넣은 것과 같은 주소입니다. 이 폰에만 저장됩니다.</p><h3>지운 레시피</h3><div id="trash"></div><p class="err" role="alert"></p><p class="sub">버전 1.0.0</p><div class="end"><button type="button" data-x>닫기</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dSure" aria-labelledby="sureT"><form id="fSure"><h2 id="sureT"></h2><p id="sureP"></p><p class="err" role="alert"></p><div class="end"><button type="button" data-x>취소</button><button class="go" id="sureGo">삭제</button></div></form></dialog>
+<dialog id="dZoom" aria-label="이미지 크게 보기"><button type="button" data-x>닫기</button><img alt="" id="zImg"></dialog>
+<script src="config.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body></html>
